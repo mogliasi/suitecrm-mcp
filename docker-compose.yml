@@ -2,7 +2,7 @@ services:
 
   suitecrm-mcp:
 
-    build: .
+    image: ghcr.io/mogliasi/suitecrm-mcp:latest
 
     container_name: suitecrm-mcp
 
