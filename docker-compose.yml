@@ -1,0 +1,30 @@
+services:
+
+  suitecrm-mcp:
+
+    build: .
+
+    container_name: suitecrm-mcp
+
+    restart: unless-stopped
+
+    environment:
+      SUITECRM_URL: ${SUITECRM_URL}
+      SUITECRM_USERNAME: ${SUITECRM_USERNAME}
+      SUITECRM_PASSWORD: ${SUITECRM_PASSWORD}
+      SUITECRM_ALLOW_WRITES: ${SUITECRM_ALLOW_WRITES}
+      MCP_AUTH_TOKEN: ${MCP_AUTH_TOKEN}
+      NODE_TLS_REJECT_UNAUTHORIZED: ${NODE_TLS_REJECT_UNAUTHORIZED}
+      PORT: ${PORT}  
+
+    ports:
+      - "3101:3101"
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1:3101/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
